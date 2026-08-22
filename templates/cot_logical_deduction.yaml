@@ -1,0 +1,28 @@
+name: cot_logical_deduction
+description: >
+  Works through a logical deduction puzzle by breaking the problem down
+  into explicit intermediate reasoning steps before concluding.
+pattern: chain-of-thought
+tags:
+  - reasoning
+  - logic
+  - chain-of-thought
+input_variables:
+  - premise
+  - question
+template: |
+  You will be given a set of premises and a question. Let's think step by
+  step: first list what you know, then derive intermediate facts, and only
+  then answer the question.
+
+  Premises:
+  {{ premise }}
+
+  Question: {{ question }}
+
+  <reasoning>
+  (list each deduction step here, one per line)
+  </reasoning>
+  <final_answer>
+  (a single, direct answer to the question)
+  </final_answer>

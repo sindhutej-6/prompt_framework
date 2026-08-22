@@ -1,0 +1,21 @@
+name: zero_shot_summary
+description: >
+  Summarizes an arbitrary piece of text in a single, direct instruction
+  with no examples provided to the model.
+pattern: zero-shot
+tags:
+  - summarization
+  - zero-shot
+input_variables:
+  - text
+  - max_sentences
+template: |
+  Summarize the following text in no more than {{ max_sentences }} sentences.
+  Be concise and preserve only the most important information.
+
+  Text:
+  """
+  {{ text }}
+  """
+
+  Summary:

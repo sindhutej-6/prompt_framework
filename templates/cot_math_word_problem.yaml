@@ -1,0 +1,24 @@
+name: cot_math_word_problem
+description: >
+  Solves a math word problem by explicitly instructing the model to reason
+  step by step before producing a final answer, using delineated tags.
+pattern: chain-of-thought
+tags:
+  - reasoning
+  - math
+  - chain-of-thought
+input_variables:
+  - problem
+template: |
+  Solve the following math word problem. Let's think step by step, showing
+  your full reasoning before giving the final numeric answer.
+
+  Problem: {{ problem }}
+
+  Respond using exactly this structure:
+  <reasoning>
+  (walk through the problem step by step here)
+  </reasoning>
+  <final_answer>
+  (only the final numeric answer here)
+  </final_answer>

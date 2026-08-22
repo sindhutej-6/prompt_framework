@@ -1,0 +1,8 @@
+{
+  "name": "structured_output_json_action_items",
+  "description": "Forces the model to convert freeform meeting notes into a strictly parsable JSON array of action items.",
+  "pattern": "structured-output",
+  "tags": ["json", "action-items", "structured-output"],
+  "input_variables": ["meeting_notes"],
+  "template": "Read the meeting notes below and return ONLY a JSON array of action items, with no additional text or commentary. Each element must match exactly this schema:\n\n{\n  \"owner\": \"string\",\n  \"task\": \"string\",\n  \"due_date\": \"string or null\"\n}\n\nMeeting notes:\n\"\"\"\n{{ meeting_notes }}\n\"\"\"\n\nJSON:"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "few_shot_entity_extraction",
+  "description": "Extracts named entities (people, organizations, locations) from text, guided by a few worked examples.",
+  "pattern": "few-shot",
+  "tags": ["extraction", "ner", "few-shot"],
+  "input_variables": ["examples", "target_text"],
+  "template": "Extract all named entities (people, organizations, locations) from the text below as a comma-separated list.\n{% for example in examples %}\nText: {{ example.text }}\nEntities: {{ example.entities }}\n{% endfor %}\nText: {{ target_text }}\nEntities:"
+}

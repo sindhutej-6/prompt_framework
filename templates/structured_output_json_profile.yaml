@@ -1,0 +1,29 @@
+name: structured_output_json_profile
+description: >
+  Forces the model to extract structured profile information from free
+  text and return it as strictly parsable JSON matching a given schema.
+pattern: structured-output
+tags:
+  - json
+  - extraction
+  - structured-output
+input_variables:
+  - source_text
+template: |
+  Extract the person's profile information from the text below and return
+  ONLY a JSON object with exactly this schema and no additional keys, text,
+  or commentary:
+
+  {
+    "name": "string",
+    "age": "number or null",
+    "occupation": "string or null",
+    "location": "string or null"
+  }
+
+  Text:
+  """
+  {{ source_text }}
+  """
+
+  JSON:

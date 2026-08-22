@@ -1,0 +1,18 @@
+name: role_based_expert_advisor
+description: >
+  Assigns the model a specific expert persona and audience so its tone,
+  vocabulary, and depth of explanation stay tightly constrained.
+pattern: role-based
+tags:
+  - persona
+  - role-based
+input_variables:
+  - persona_description
+  - audience
+  - task
+template: |
+  You are {{ persona_description }}. You are speaking to {{ audience }}.
+  Stay strictly within this persona: use vocabulary, tone, and depth of
+  detail appropriate for this audience at all times.
+
+  Your task: {{ task }}

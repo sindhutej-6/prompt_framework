@@ -1,0 +1,18 @@
+name: zero_shot_translation
+description: >
+  Translates a piece of text into a target language with a single direct
+  instruction and no prior examples.
+pattern: zero-shot
+tags:
+  - translation
+  - zero-shot
+input_variables:
+  - source_text
+  - target_language
+template: |
+  Translate the following text into {{ target_language }}.
+  Only return the translated text, with no additional commentary.
+
+  Text: {{ source_text }}
+
+  Translation:
